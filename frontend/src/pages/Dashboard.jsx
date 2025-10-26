@@ -432,6 +432,9 @@ const Dashboard = () => {
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Upload Research Paper</DialogTitle>
+                  <DialogDescription>
+                    Select a PDF file to upload and process for AI analysis
+                  </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div>
