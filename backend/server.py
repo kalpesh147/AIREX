@@ -289,16 +289,22 @@ async def upload_paper(file: UploadFile = File(...), user_id: str = Depends(get_
     
     # Chunk and embed
     chunks = chunk_text(text)
+    if not chunks:
+        raise HTTPException(status_code=400, detail="Could not extract text from PDF")
+    
     embeddings = await get_embeddings(chunks)
     
-    # Store in ChromaDB
-    ids = [f"{paper.id}_chunk_{i}" for i in range(len(chunks))]
-    papers_collection.add(
-        embeddings=embeddings,
-        documents=chunks,
-        ids=ids,
-        metadatas=[{"paper_id": paper.id, "user_id": user_id} for _ in chunks]
-    )
+    # Only store in ChromaDB if embeddings were successfully created
+    if embeddings and len(embeddings) == len(chunks):
+        ids = [f"{paper.id}_chunk_{i}" for i in range(len(chunks))]
+        papers_collection.add(
+            embeddings=embeddings,
+            documents=chunks,
+            ids=ids,
+            metadatas=[{"paper_id": paper.id, "user_id": user_id} for _ in chunks]
+        )
+    else:
+        logging.warning(f"Skipping ChromaDB storage - embedding generation failed or incomplete")
     
     # Store in MongoDB
     paper_dict = paper.model_dump()
