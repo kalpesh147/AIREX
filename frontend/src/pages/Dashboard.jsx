@@ -290,9 +290,9 @@ const Dashboard = () => {
                   size="icon"
                   data-testid="close-sidebar-btn"
                   onClick={() => setSidebarOpen(false)}
-                  className="lg:hidden"
+                  className="hover:bg-white/10"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5 dark:text-white" />
                 </Button>
               </div>
               <Button
