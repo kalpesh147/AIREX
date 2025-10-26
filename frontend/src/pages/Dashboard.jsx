@@ -570,9 +570,9 @@ const Dashboard = () => {
                         <span>{agentConfig[msg.agent_type]?.name || 'Agent'}</span>
                       </div>
                     )}
-                    <ReactMarkdown className="prose prose-sm dark:prose-invert max-w-none">
-                      {msg.content}
-                    </ReactMarkdown>
+                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <ReactMarkdown>{msg.content}</ReactMarkdown>
+                    </div>
                   </div>
                 </motion.div>
               ))}
