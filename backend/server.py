@@ -170,21 +170,35 @@ def chunk_text(text: str, chunk_size: int = 1000) -> List[str]:
 
 async def get_embeddings(texts: List[str]) -> List[List[float]]:
     """Get embeddings using OpenAI via Emergent LLM key"""
+    if not texts:
+        return []
+    
     try:
         from openai import OpenAI
         client = OpenAI(api_key=EMERGENT_KEY)
         
         embeddings = []
         for text in texts:
+            # Skip empty texts
+            if not text or not text.strip():
+                continue
+                
             response = client.embeddings.create(
                 model="text-embedding-3-small",
-                input=text
+                input=text[:8000]  # Limit text length
             )
             embeddings.append(response.data[0].embedding)
+        
+        # If no valid embeddings, return empty list
+        if not embeddings:
+            logging.warning("No valid embeddings generated")
+            return []
+            
         return embeddings
     except Exception as e:
         logging.error(f"Embedding error: {str(e)}")
-        return [[0.0] * 1536 for _ in texts]  # Return dummy embeddings on error
+        # Return empty list instead of dummy embeddings
+        return []
 
 async def search_similar_chunks(query: str, user_id: str, top_k: int = 5) -> List[str]:
     """Search for similar text chunks in ChromaDB"""
