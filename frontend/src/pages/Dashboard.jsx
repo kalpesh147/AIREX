@@ -473,6 +473,9 @@ const Dashboard = () => {
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Fetch Papers from arXiv</DialogTitle>
+                  <DialogDescription>
+                    Fetch latest research papers from arXiv by domain or all recent papers
+                  </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div>
