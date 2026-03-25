@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+
+  # ── MongoDB ──────────────────────────────────────
+  mongo:
+    image: mongo:6.0
+    container_name: airex_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Backend (FastAPI) ────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: airex_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: research_assistant_db
+      CORS_ORIGINS: "*"
+      OPENROUTER_API_KEY: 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
+      JWT_SECRET: ed3HU9S_5s9YRFemxjz7NJVTXB-_kv-IU2_cIxqgXc4
+      JWT_ALGORITHM: HS256
+      GEMINI_API_KEY: AIzaSyDMe40b9iqRDbryuniPAB3vUw4rvERzJz4
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # ── Frontend (React) ─────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: airex_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_BACKEND_URL: http://localhost:8000
+      WDS_SOCKET_PORT: 0
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

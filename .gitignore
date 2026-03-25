@@ -79,3 +79,14 @@ agenthub/agents/youtube/db
 # Mobile development
 android-sdk/ frontend/node_modules/.cache/default-development/0.pack
 frontend/node_modules/.cache/default-development/0.pack
+.env
+backend/.env
+frontend/.env
+package-lock.json
+yarn.lock
+frontend/yarn.lock
+frontend/node_modules/
+node_modules/
+frontend/node_modules/.cache/default-development/2.pack
+frontend/node_modules/.cache/default-development/5.pack
+frontend/node_modules/.cache/default-development/53.pack
